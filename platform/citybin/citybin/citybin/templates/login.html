@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - CityBin Copilot</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="login"><form method="post" class="card">
+<div class="brand brand-dark"><span class="tubes" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span>CityBin Copilot</div>
+<p class="muted">City control center for smart bins. Prototype.</p>
+<input type="hidden" name="csrf_token" value="{{ csrf }}">
+<label for="u">Username</label><input id="u" name="username" type="text" autocomplete="username" required autofocus>
+<label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+<div class="err" role="alert">{{ error }}</div>
+<button class="btn pri" type="submit">Sign in</button>
+</form></div></body></html>

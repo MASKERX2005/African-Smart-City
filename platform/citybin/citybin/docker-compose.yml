@@ -1,0 +1,28 @@
+# docker compose up -d --build    then open https://localhost
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      CITYBIN_DATA_DIR: /data
+    volumes:
+      - citybin-data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    expose: ["8000"]
+  proxy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      CITYBIN_HOST: ${CITYBIN_HOST:-localhost}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [app]
+    restart: unless-stopped
+volumes:
+  citybin-data:
+  caddy-data:

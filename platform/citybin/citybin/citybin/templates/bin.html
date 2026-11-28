@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block bodyattr %} data-bin="{{ bin_id }}"{% endblock %}{% block body %}
+<div class="head"><div class="t"><a href="{{ url_for('web.bins') }}" class="badge">All bins</a><h1 id="title">Bin</h1><p id="sub"></p></div><span id="status"></span></div>
+<div class="cols">
+  <section class="card f380" ><h2>Compartments now</h2><div class="tubesbig" id="tubes"></div><p id="eta" class="empty"></p></section>
+  <section class="card f420x2" ><h2>Last 24 hours</h2><div id="chart"></div></section>
+</div>
+<div class="cols">
+  <section class="card f320" ><h2>Device</h2><div id="device"></div></section>
+  <section class="card f320" ><h2>Alert</h2><div id="alert"></div></section>
+  <section class="card f320" ><h2>Recent events</h2><div id="events"></div></section>
+</div>
+{% endblock %}

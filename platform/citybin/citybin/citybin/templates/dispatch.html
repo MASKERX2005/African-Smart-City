@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><div class="t"><h1>Dispatch</h1><p>From detected to emptied.</p></div></div>
+<section class="board" id="board" aria-label="Pickup board"></section>
+<div class="cols">
+  <section class="card f360" ><h2>Alert rules</h2><div id="rules"></div></section>
+  <section class="card f460x2" ><h2>Messages sent</h2><p class="empty nopad" >Email and SMS are simulated in this prototype. Each one is stored here.</p><div id="outbox"></div></section>
+</div>
+{% endblock %}

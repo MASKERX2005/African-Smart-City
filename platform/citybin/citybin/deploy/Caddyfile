@@ -1,0 +1,10 @@
+# HTTPS for free. With a real domain Caddy gets a Let's Encrypt certificate by itself;
+# with "localhost" it creates a local one (browser will ask you to trust it once).
+{$CITYBIN_HOST:localhost} {
+	tls internal
+	encode gzip
+	header -Server
+	# the metrics endpoint is for the internal network, not the internet
+	respond /metrics 404
+	reverse_proxy app:8000
+}

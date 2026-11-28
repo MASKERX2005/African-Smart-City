@@ -1,0 +1,3 @@
+on a generallement 3 demo 
+
+2 pour la circuit simulation dans wokwi et proteus qui vont être intégrer dans une corbeille et 1 pour le demo de platform qui va gérer les corbeilles et leurs états dans une ville ou village . 

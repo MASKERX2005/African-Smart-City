@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><div class="t"><h1>Command center</h1><p id="updated">Loading...</p></div>
+<label class="sr" for="q">Search bins</label><input id="q" type="text" placeholder="Search a bin or street"><span class="tag">Sample data</span></div>
+<section class="kpis" id="kpis" aria-label="Summary"></section>
+<div class="cols">
+  <section class="map" id="map" aria-label="City map"><div class="grid"></div><div class="river"></div><div class="park p1"></div><div class="park p2"></div>
+    <div class="legend"><span><i class="lg-ok"></i>Fine</span><span><i class="lg-warn"></i>Empty soon</span><span><i class="lg-urgent"></i>Urgent</span><span><i class="lg-off"></i>Not reporting</span></div></section>
+  <div class="side-col">
+    <section class="card"><h2>Pickup queue</h2><div id="queue"></div></section>
+    <section class="card" id="suggest"></section>
+  </div>
+</div>
+{% endblock %}

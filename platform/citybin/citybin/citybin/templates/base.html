@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{ csrf }}">
+<title>{{ title }} - CityBin Copilot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="{{ page }}" data-role="{{ user.role }}"{% block bodyattr %}{% endblock %}>
+<div class="shell">
+<aside class="side">
+  <div class="brand"><span class="tubes" aria-hidden="true"><i class="t1"></i><i class="t2"></i><i class="t3"></i></span>CityBin</div>
+  <nav aria-label="Main" class="contents">
+  {% macro nav(endpoint, label, icon) %}<a class="nav{% if page == endpoint %} on{% endif %}" href="{{ url_for('web.' + endpoint) }}"{% if page == endpoint %} aria-current="page"{% endif %}><svg viewBox="0 0 24 24" aria-hidden="true">{{ icon|safe }}</svg>{{ label }}</a>{% endmacro %}
+  {% if user.role != 'collector' %}
+  {{ nav('command', 'Command center', '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>') }}
+  {{ nav('bins', 'Bins', '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>') }}
+  {{ nav('dispatch', 'Dispatch', '<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>') }}
+  {{ nav('copilot', 'Copilot', '<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>') }}
+  {% endif %}
+  {% if user.role == 'admin' %}{{ nav('devices', 'Devices and audit', '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>') }}{% endif %}
+  {% if user.role == 'collector' %}{{ nav('collector', 'My pickups', '<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>') }}{% endif %}
+  </nav>
+  <div class="who">Signed in as<strong>{{ user.username }}</strong>{{ user.role }}
+    <form method="post" action="{{ url_for('web.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf }}"><button type="submit">Sign out</button></form></div>
+</aside>
+<main id="main">{% block body %}{% endblock %}</main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

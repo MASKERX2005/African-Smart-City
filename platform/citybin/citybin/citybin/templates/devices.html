@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><div class="t"><h1>Devices and audit</h1><p>Who may talk to the platform, and what was refused.</p></div><div class="chain" id="chain"></div></div>
+<div class="cols">
+  <section class="card f520x2 scroll" ><h2>Registered devices</h2><div id="devs"></div></section>
+  <section class="card f320" ><h2>Messages</h2><div id="counters"></div><h2 class="mt">Refused</h2><div id="refused"></div></section>
+</div>
+<section class="card scroll" ><h2>Audit log</h2><p class="empty nopad" >Each line includes the fingerprint of the one before it. Editing or deleting a line breaks the chain.</p><div id="audit"></div></section>
+{% endblock %}

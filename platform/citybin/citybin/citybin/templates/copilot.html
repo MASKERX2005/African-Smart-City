@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><div class="t"><h1>Copilot</h1><p>Ask in plain words. Nothing is sent until you approve.</p></div></div>
+<div class="cols">
+  <section class="card f460x2 col" >
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form class="compose" id="form"><label class="sr" for="text">Message</label><input id="text" type="text" placeholder="For example: plan a pickup" autocomplete="off" maxlength="400"><button class="btn pri" type="submit">Send</button></form>
+  </section>
+  <section class="card f320" ><h2>Waiting for approval</h2><div id="plans"></div></section>
+</div>
+{% endblock %}
